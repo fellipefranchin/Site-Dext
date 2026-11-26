@@ -141,7 +141,7 @@ var EN = {
  'sub-pedido':    'Our team reviews it and you get your access by email. Nothing is charged now, and we do not ask for a card.',
  'titulo-assinou':'Done. Your subscription is active.',
  'selo-assinou':  'Subscription confirmed',
- 'sub-assinou':   'Your access carries on, now with no end date.',
+ 'sub-assinou':   'Your access carries on, now with no end date, and you get the receipt by email.',
  'sub-assinou-fim':'The charge happens at the end of your trial, and you get the receipt by email.',
  'passos-t':      'What happens now',
  'pp1':           'We <strong>review your request</strong> and release your access.',
@@ -163,8 +163,15 @@ function daPagina(){
  var q = new URLSearchParams(location.search);
 
  /* Lista fechada: idioma que não seja um dos dois cai em português, porque
-    esta página só existe em dois, e texto vindo da URL não escolhe nada. */
- var en = q.get('lang') === 'en';
+    esta página só existe em dois, e texto vindo da URL não escolhe nada.
+
+    Sem o parâmetro, vale a língua do navegador. Quem monta o endereço sabe a
+    língua da casa e deve mandá-la; sem este reparo, a ausência do lang serve
+    português a um cliente que não lê português. */
+ var pedidoLang = q.get('lang');
+ var en = pedidoLang === null
+        ? /^en\b/i.test(navigator.language || '')
+        : pedidoLang === 'en';
  var T  = function(k, pt){ return en && EN[k] !== undefined ? EN[k] : pt; };
  var põe = function(id, html){ var e = document.getElementById(id); if (e) e.innerHTML = html; };
 
@@ -192,7 +199,7 @@ function daPagina(){
   põe('titulo', T('titulo-assinou', 'Pronto. A sua assinatura está ativa.'));
   põe('sub',    noFim
         ? T('sub-assinou-fim', 'A cobrança acontece no fim do seu teste, e você recebe o comprovante por e-mail.')
-        : T('sub-assinou',     'O seu acesso continua, agora sem data de fim.'));
+        : T('sub-assinou',     'O seu acesso continua, agora sem data de fim, e você recebe o comprovante por e-mail.'));
   põe('passos-assinou-t', T('passos-t', 'O que acontece agora'));
   põe('pa1', T('pa1', document.getElementById('pa1').innerHTML));
   põe('pa2', T('pa2', document.getElementById('pa2').innerHTML));
