@@ -59,12 +59,12 @@ h1{font-size:clamp(28px,5vw,38px);font-weight:700;color:#fff;letter-spacing:-.02
       mínimo e o JS promove quem a URL provar que pagou. -->
  <div class="selo" id="selo">Pedido recebido</div>
  <h1 id="titulo">Recebemos o seu pedido.</h1>
- <p class="sub" id="sub">A equipe confere e você recebe o acesso por e-mail. Nada é cobrado agora, e a gente não pede cartão.</p>
+ <p class="sub" id="sub">Agora falta um clique seu: confirme o e-mail que a gente acabou de enviar. Nada é cobrado, e a gente não pede cartão.</p>
 
  <div class="passos" id="passos-pedido">
   <h2 id="passos-pedido-t">O que acontece agora</h2>
-  <div class="passo"><b>1</b><span id="pp1">A gente <strong>confere o seu pedido</strong> e libera o acesso.</span></div>
-  <div class="passo"><b>2</b><span id="pp2">Você recebe por e-mail o <strong>endereço do seu sistema</strong> e o link para criar a senha.</span></div>
+  <div class="passo"><b>1</b><span id="pp1">Confirme o seu <strong>e-mail</strong> no link que a gente acabou de enviar. Se não aparecer, confira o spam. O link vale 3 dias.</span></div>
+  <div class="passo"><b>2</b><span id="pp2">Depois do clique, o seu sistema fica <strong>pronto em poucos minutos</strong>, e o link para criar a senha chega em outro e-mail.</span></div>
   <div class="passo"><b>3</b><span id="pp3">Os seus <strong>30 dias começam no seu primeiro acesso</strong>.</span></div>
  </div>
 
@@ -138,14 +138,14 @@ h1{font-size:clamp(28px,5vw,38px);font-weight:700;color:#fff;letter-spacing:-.02
 var EN = {
  'titulo-pedido': 'We have your request.',
  'selo-pedido':   'Request received',
- 'sub-pedido':    'Our team reviews it and you get your access by email. Nothing is charged now, and we do not ask for a card.',
+ 'sub-pedido':    'One click left on your side: confirm the email we just sent. Nothing is charged, and we do not ask for a card.',
  'titulo-assinou':'Done. Your subscription is active.',
  'selo-assinou':  'Subscription confirmed',
  'sub-assinou':   'Your access carries on, now with no end date, and you get the receipt by email.',
  'sub-assinou-fim':'The charge happens at the end of your trial, and you get the receipt by email.',
  'passos-t':      'What happens now',
- 'pp1':           'We <strong>review your request</strong> and release your access.',
- 'pp2':           'You get an email with <strong>your system address</strong> and the link to create your password.',
+ 'pp1':           'Confirm your <strong>email</strong> using the link we just sent. If you do not see it, check your spam. The link is valid for 3 days.',
+ 'pp2':           'After the click, your system is <strong>ready in a few minutes</strong>, and the link to create your password arrives in a second email.',
  'pp3':           'Your <strong>30 days start on your first login</strong>.',
  'pa1':           'You get the <strong>receipt</strong> by email, with the link to change your card or cancel whenever you want.',
  'pa2':           'Your access <strong>carries on as it is</strong>, now with no end date.',
@@ -218,7 +218,7 @@ function daPagina(){
   document.title = T('titulo-aba-pedido', 'Pedido recebido · Dext');
   põe('selo',   T('selo-pedido',   'Pedido recebido'));
   põe('titulo', T('titulo-pedido', 'Recebemos o seu pedido.'));
-  põe('sub',    T('sub-pedido',    'A equipe confere e você recebe o acesso por e-mail. Nada é cobrado agora, e a gente não pede cartão.'));
+  põe('sub',    T('sub-pedido',    'Agora falta um clique seu: confirme o e-mail que a gente acabou de enviar. Nada é cobrado, e a gente não pede cartão.'));
   põe('passos-pedido-t', T('passos-t', 'O que acontece agora'));
   põe('pp1', T('pp1', document.getElementById('pp1').innerHTML));
   põe('pp2', T('pp2', document.getElementById('pp2').innerHTML));
