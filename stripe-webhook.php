@@ -396,7 +396,7 @@ if ($tipo === 'checkout.session.completed') {
     'sub'     => trim($plano . ' · ' . date('d/m/Y \à\s H:i'), ' ·'),
     'linhas'  => ['Nome' => $nome, 'Restaurante' => $restaurante, 'E-mail' => $email,
                   'WhatsApp' => $telefone, 'Plano' => $plano, 'Assinatura' => $assinatura],
-    'recado'  => 'A conta no sistema é criada à mão, em até 1 dia útil.',
+    'recado'  => 'A casa já existe: a assinatura vem de quem já estava testando. Nada a criar à mão.',
     'assunto' => 'Nova assinatura · ' . ($restaurante !== '' ? $restaurante : $nome) . ' · ' . $plano,
     'email'   => $email,
     'telefone'=> $telefone,
@@ -788,7 +788,7 @@ if ($boas !== null) {
 
   . '<tr><td style="padding:30px 36px 0">'
   . '<div style="border-left:3px solid #e81840;padding:4px 0 4px 18px;' . R_TEXTO . '">'
-  . '<strong>Próximo passo:</strong> em até 1 dia útil, você recebe aqui o acesso ao sistema, já com a cara do seu restaurante.</div></td></tr>'
+  . '<strong>Próximo passo:</strong> você recebe aqui o acesso ao sistema, já com a cara do seu restaurante.</div></td></tr>'
 
   . '<tr><td style="padding:30px 36px 36px">'
   . '<div style="font:400 14px/1.6 Helvetica,Arial,sans-serif;color:#9a9a9a">'
@@ -809,7 +809,7 @@ if ($boas !== null) {
     . "COMO FUNCIONA DAQUI PRA FRENTE\n";
   foreach ($itens as $i) { $textoB .= '- ' . $i . "\n"; }
   if ($portal !== '') { $textoB .= "\nGerenciar ou cancelar: " . $portal . "\n"; }
-  $textoB .= "\nPróximo passo: em até 1 dia útil, você recebe aqui o acesso ao sistema, "
+  $textoB .= "\nPróximo passo: você recebe aqui o acesso ao sistema, "
     . "já com a cara do seu restaurante.\n\n"
     . 'Os Termos de Uso, o Anexo de Tratamento de Dados e a Política de Privacidade que você '
     . 'aceitou estão em ' . SITE . '/termos e ' . SITE . "/privacidade.\n\n"
