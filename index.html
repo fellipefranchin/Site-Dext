@@ -632,6 +632,41 @@ footer{background:#0c0c0c;border-top:1px solid var(--borda);padding:56px 0 34px}
    morto no ar na página de obrigado. */
 html:not(.venda-direta) .so-direta{display:none}
 html.venda-direta .so-whatsapp{display:none}
+/* ===== LUZ ACESA · campanha até 15/01. Some sozinha pela chave em
+   assets/campanha.js. Nada de display:block solto aqui: quem manda é a
+   classe no <html>, senão o bloco vazaria para quem não deve ver. ===== */
+.luz-sec,.faixa-luz{display:none}
+html.luz-aberta .luz-sec,html.luz-vagas .luz-sec{display:block}
+html.luz-aberta .faixa-luz{display:block}
+.luz-aberta-so,.luz-vagas-so{display:none}
+html.luz-aberta .luz-aberta-so{display:block}
+html.luz-vagas .luz-vagas-so{display:block}
+/* a campanha é só no Brasil: na versão em inglês nada disto existe */
+html.en .luz-sec,html.en .faixa-luz{display:none!important}
+.faixa-luz{background:var(--vermelho);color:#fff;font-size:12.5px;font-weight:400;line-height:1.35;text-align:center;padding:7px 16px}
+.faixa-luz a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.luz-sec{padding:72px 0 0}
+.luz-card{position:relative;overflow:hidden;background:#111111;border:1px solid #262626;border-radius:10px;padding:46px 40px}
+.luz-card::before{content:"";position:absolute;top:-180px;left:50%;transform:translateX(-50%);width:620px;height:360px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(255,196,120,.22),rgba(255,196,120,0) 70%);pointer-events:none}
+.luz-card>*{position:relative}
+.luz-selo{position:absolute;top:0;right:0;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cinza-mid);border:1px solid #2c2c2c;border-radius:999px;padding:5px 12px}
+.luz-card .sec-title{color:#fff;margin:6px 0 14px}
+.luz-lead{color:#d6d6d6;font-weight:300;max-width:620px}
+.luz-itens{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:30px 0 26px}
+.luz-itens h3{font-size:15px;color:#fff;margin-bottom:7px}
+.luz-itens p{font-size:14px;line-height:1.6;color:#9a9a9a;font-weight:300}
+.luz-vagas-txt{font-size:14px;color:#9a9a9a;font-weight:300;max-width:620px;margin-bottom:26px}
+.luz-nota{font-size:13px;color:#9a9a9a;font-weight:300;margin-top:12px;max-width:620px}
+.luz-regras{margin-top:26px;border-top:1px solid #262626;padding-top:16px}
+.luz-regras summary{cursor:pointer;font-size:13px;color:var(--cinza-mid);font-weight:600;letter-spacing:.04em}
+.luz-regras summary::marker{color:#444}
+.luz-regras p{font-size:12.5px;line-height:1.75;color:#8a8a8a;font-weight:300;margin-top:14px}
+@media(max-width:860px){
+ .luz-sec{padding:52px 0 0}
+ .luz-card{padding:34px 22px}
+ .luz-itens{grid-template-columns:1fr;gap:20px;margin:24px 0 20px}
+ .luz-selo{position:static;display:inline-block;margin-bottom:16px}
+}
 </style>
 <script>
 /* ================= A CHAVE DA VENDA DIRETA =================
@@ -659,10 +694,12 @@ const SISTEMA_TESTE = 'https://app.dextdigital.com.br/teste';
  if(VENDA_DIRETA || forcada) document.documentElement.classList.add('venda-direta');
 })();
 </script>
+<script src="assets/js/campanha.js"></script>
 </head><body>
 
 <!-- ================= HEADER ================= -->
 <header id="header">
+ <div class="faixa-luz luz-bloco">Luz Acesa: quem assinar até 15/01 recebe configuração assistida e 90 dias de acompanhamento. <a data-go="sistema" data-luz-saiba href="/sistema#luz-acesa">Saiba mais</a></div>
  <div class="wrap nav">
   <a class="brand" data-go="home" aria-label="Dext"><img src="assets/img/logo-escuro.svg" alt="Dext"></a>
   <nav class="navlinks" id="menu">
@@ -1240,6 +1277,36 @@ const SISTEMA_TESTE = 'https://app.dextdigital.com.br/teste';
     <p class="sec-sub rv so-whatsapp">O sistema começa por uma conversa rápida, com 30 dias grátis. Prefere a Dext montando e acompanhando com você? Veja os <a data-scroll="planos" style="color:var(--vermelho);text-decoration:underline;cursor:pointer">planos</a>.</p>
     <p class="sec-sub rv so-direta">Aqui você pede e usa sozinho, com 30 dias grátis e sem cartão. Prefere a Dext montando e acompanhando com você? Veja os <a data-scroll="planos" style="color:var(--vermelho);text-decoration:underline;cursor:pointer">planos</a>.</p>
    </div>
+<!-- ===== LUZ ACESA · campanha até 15/01 =====
+     Texto final da Elisa (handover v4, 05/12). Não reescrever sem passar por
+     ela: foi revisado pelo jurídico em 04/12. Aparece só pela chave em
+     assets/campanha.js, e só em português, porque a campanha é só no Brasil.
+     O tradutor ignora este bloco de propósito (ver nosDeTexto). -->
+   <section class="luz-sec luz-bloco" id="luz-acesa">
+    <div class="luz-card rv">
+     <div class="luz-selo">Luz Acesa · até 15/01</div>
+     <div class="luz-aberta-so">
+      <div class="eyebrow">Luz Acesa · até 15 de janeiro</div>
+      <h2 class="sec-title">Comece 2027 com a luz acesa.</h2>
+      <p class="luz-lead">Quem assinar o Dext até 15 de janeiro entra na Luz Acesa e recebe, sem mudar o preço:</p>
+      <div class="luz-itens">
+       <div><h3>Configuração assistida.</h3><p>A gente dá os primeiros passos no sistema junto com você e sua equipe: configura a casa, monta com você as fichas técnicas dos pratos que mais vendem e põe a rotina para rodar. Você aprende a fazer e o sistema fica funcionando sem dar trabalho.</p></div>
+       <div><h3>90 dias de acompanhamento.</h3><p>A cada 15 dias, uma conversa para olhar seus números e decidir o próximo ajuste.</p></div>
+       <div><h3>O e-book &ldquo;O restaurante no escuro&rdquo;.</h3><p>Seis números que todo dono precisa conseguir responder, com exemplos e exercícios.</p></div>
+      </div>
+      <p class="luz-vagas-txt">As vagas são limitadas, porque cada casa recebe tempo da nossa equipe. Quando a agenda fechar, as vagas fecham.</p>
+      <a class="btn btn-red" data-plano="completo" data-luz-cta href="#contato">Começar o teste de 30 dias</a>
+      <p class="luz-nota">Para entrar na Luz Acesa, conclua o &ldquo;Assinar&rdquo; dentro do sistema até 15 de janeiro. Você pode assinar em qualquer momento do teste.</p>
+      <p class="luz-nota">Preço de tabela. Sem fidelidade.</p>
+      <details class="luz-regras"><summary>Regras da campanha</summary><p>Válido para quem concluir o "Assinar" do Dext Sistema de Gestão (com o cadastro do cartão), dentro do sistema, até 15/01/2027 às 23h59 (horário de Brasília), ou até o encerramento das vagas, o que acontecer primeiro. O "Assinar" pode ser feito em qualquer momento do teste. Começar o teste não reserva vaga: a vaga vale quando o "Assinar" é concluído, dentro do prazo e enquanto houver vagas. As vagas são limitadas pela capacidade de atendimento da equipe Dext, e o encerramento é informado nesta página. O preço da assinatura é o de tabela. As condições do teste e da cobrança são as dos Termos de Uso. A configuração assistida cobre os módulos contratados e acontece nas duas primeiras semanas depois da assinatura. O acompanhamento é feito em conversas quinzenais durante 90 dias. Se a assinatura for cancelada, a configuração e o acompanhamento ainda não realizados são encerrados, sem custo e sem reembolso, por serem benefícios gratuitos da campanha. Os benefícios não são convertidos em dinheiro nem em abatimento na mensalidade. Sem fidelidade: o cancelamento é feito pelo próprio cliente, a qualquer momento.</p></details>
+     </div>
+     <div class="luz-vagas-so">
+      <h2 class="sec-title">As vagas da Luz Acesa foram preenchidas.</h2>
+      <p class="luz-lead">Obrigado a quem entrou. O teste de 30 dias do Dext continua aberto.</p>
+      <a class="btn btn-red" data-plano="completo" href="#contato" style="margin-top:22px">Começar o teste de 30 dias</a>
+     </div>
+    </div>
+   </section>
    <div class="gratis-strip rv">
     <span class="gratis">30 dias grátis</span>
     <p>Contratando <strong>só o sistema</strong>, os primeiros 30 dias são por nossa conta. Você testa na operação real antes de pagar a primeira mensalidade. Sem taxa de implantação e sem fidelização.</p>
@@ -1897,7 +1964,7 @@ function nosDeTexto(){
    /* o aviso de cookies escreve o próprio texto no idioma certo: se o
       tradutor passasse por ele, acusaria falta de tradução do que já
       está traduzido e esconderia uma falta de verdade */
-   if(p.closest && (p.closest('.lang')||p.closest('#dext-cookies'))) return NodeFilter.FILTER_REJECT;
+   if(p.closest && (p.closest('.lang')||p.closest('#dext-cookies')||p.closest('.luz-bloco'))) return NodeFilter.FILTER_REJECT;
    return n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
  }});
  const r=[]; let n; while((n=w.nextNode())) r.push(n); return r;
@@ -1934,6 +2001,7 @@ function destinosDeCompra(){
 function aplicarIdioma(lang){
  IDIOMA = (lang==='en') ? 'en' : 'pt';
  const en = IDIOMA==='en';
+ document.documentElement.classList.toggle('en', en);
  const faltando=[];
  const guardar=(el,nome,valor)=>{
    if(!el._i18n) el._i18n={};
@@ -2001,6 +2069,51 @@ function aplicarIdioma(lang){
  };
  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',liga);
  else liga();
+})();
+</script>
+<script>
+/* ===== LUZ ACESA · comportamento da campanha =====
+   O estado vem de assets/campanha.js, que já pôs a classe no <html>. Aqui
+   ficam só as três coisas que o CSS não faz: levar o "Saiba mais" da faixa
+   até a seção, e os dois eventos que o GA4 espera. */
+(function(){
+ if(!window.LUZ_ACESA_ESTADO || window.LUZ_ACESA_ESTADO==='off') return;
+
+ var ev=function(nome){
+   try{ if(window.gtag) gtag('event',nome,{promotion_name:'luz-acesa',promotion_id:'luz-acesa'}); }catch(_){}
+ };
+
+ /* A faixa já troca de aba pelo data-go. Só falta descer até a seção, e
+    depois da troca, senão a seção ainda não está visível para medir. */
+ document.querySelectorAll('[data-luz-saiba]').forEach(function(a){
+   a.addEventListener('click',function(){
+     ev('select_promotion');
+     setTimeout(function(){
+       var alvo=document.getElementById('luz-acesa');
+       if(!alvo) return;
+       var parado=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+       alvo.scrollIntoView({behavior:parado?'instant':'smooth',block:'start'});
+     },80);
+   });
+ });
+
+ document.querySelectorAll('[data-luz-cta]').forEach(function(a){
+   a.addEventListener('click',function(){ ev('select_promotion'); });
+ });
+
+ /* view_promotion uma vez só, quando a seção aparece de verdade na tela.
+    offsetParent em vez de olhar o CSS: o bloco pode estar escondido pela
+    aba fechada, e aí não apareceu para ninguém. */
+ var sec=document.getElementById('luz-acesa');
+ if(sec && 'IntersectionObserver' in window){
+   var visto=false;
+   var obs=new IntersectionObserver(function(linhas){
+     linhas.forEach(function(l){
+       if(!visto && l.isIntersecting && sec.offsetParent){ visto=true; ev('view_promotion'); obs.disconnect(); }
+     });
+   },{threshold:.35});
+   obs.observe(sec);
+ }
 })();
 </script>
 </body></html>

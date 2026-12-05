@@ -63,9 +63,16 @@ def carrega_dicionario(fonte):
 
 class Leitor(HTMLParser):
     """As mesmas regras do nosDeTexto() do site: só dentro do <body>, fora de
-    <script> e <style>, e fora do seletor de idioma e do aviso de cookies."""
+    <script> e <style>, e fora do seletor de idioma, do aviso de cookies e do
+    bloco da campanha Luz Acesa.
 
-    PULA = ('lang',)
+    O bloco .luz-bloco é só em português de propósito: a campanha é só no
+    Brasil e some na versão em inglês. Sem esta exceção, as 20 frases dela
+    apareceriam como falta de tradução e esconderiam uma falta de verdade.
+    Se a lista aqui e a do nosDeTexto() se separarem, esta conferência passa
+    a medir um site que não existe."""
+
+    PULA = ('lang', 'luz-bloco')
 
     def __init__(self):
         super().__init__(convert_charrefs=True)

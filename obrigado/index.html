@@ -10,6 +10,7 @@
 <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
 <!-- o Analytics não carrega aqui: quem decide é o cookies.js, depois da escolha do visitante -->
 <script src="../assets/js/cookies.js"></script>
+<script src="../assets/js/campanha.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -73,6 +74,17 @@ h1{font-size:clamp(28px,5vw,38px);font-weight:700;color:#fff;letter-spacing:-.02
   <div class="passo"><b>1</b><span id="pa1">Você recebe o <strong>comprovante</strong> por e-mail, com o link para trocar o cartão ou cancelar quando quiser.</span></div>
   <div class="passo"><b>2</b><span id="pa2">O seu acesso <strong>continua como está</strong>, agora sem data de fim.</span></div>
   <div class="passo"><b>3</b><span id="pa3">Qualquer coisa, a gente <strong>responde no WhatsApp</strong> no mesmo dia.</span></div>
+ </div>
+
+ <!-- ===== LUZ ACESA · só para quem acabou de assinar =====
+      Sem regra de display no CSS: quem esconde é o hidden, e uma regra de
+      autor com display venceria o hidden sem avisar. Só em português,
+      porque a campanha é só no Brasil. -->
+ <div class="passos" id="luz-obrigado" hidden>
+  <h2>Você entrou na Luz Acesa</h2>
+  <div class="passo"><b>1</b><span>Vamos marcar o primeiro encontro da sua <strong>configuração assistida</strong>. Chame a gente no WhatsApp e escolha o melhor horário.</span></div>
+  <div class="passo"><b>2</b><span>Você também recebe o e-book <strong>O restaurante no escuro</strong> quando ele sair, na primeira semana de janeiro.</span></div>
+  <div style="margin-top:20px"><a class="btn btn-red" id="luz-zap" target="_blank" rel="noopener">Agendar pelo WhatsApp</a></div>
  </div>
 
  <div class="botoes">
@@ -206,6 +218,19 @@ function daPagina(){
   põe('pa3', T('pa3', document.getElementById('pa3').innerHTML));
   document.getElementById('passos-pedido').hidden  = true;
   document.getElementById('passos-assinou').hidden = false;
+
+  /* Luz Acesa. Três condições, e as três importam: a campanha precisa estar
+     aberta, a pessoa precisa ter acabado de ASSINAR (é este o caminho), e a
+     página precisa estar em português, porque a campanha é só no Brasil.
+     O estado vem de assets/js/campanha.js, a mesma chave da home. */
+  if (!en && window.LUZ_ACESA_ESTADO === 'aberta') {
+   var luz = document.getElementById('luz-obrigado');
+   if (luz) {
+    luz.hidden = false;
+    var zap = document.getElementById('luz-zap');
+    if (zap) zap.href = 'https://wa.me/5511940852805?text=Assinei%20o%20Dext%20na%20Luz%20Acesa%20e%20quero%20agendar%20a%20configura%C3%A7%C3%A3o.';
+   }
+  }
 
   if (ehCasa) {
    var b = document.getElementById('ir-casa');

@@ -35,6 +35,7 @@ privacidade/index.html
 termos/index.html
 
 assets/js/cookies.js
+assets/js/campanha.js
 assets/fonts/Satoshi-Variable.woff2
 
 assets/img/apple-touch-icon.png
