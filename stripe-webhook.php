@@ -231,6 +231,13 @@ if ($tipo === 'checkout.session.completed') {
   $email       = trim((string) ($cli['email'] ?? ''));
   $telefone    = trim((string) ($cli['phone'] ?? ''));
   $plano       = trim((string) ($obj['metadata']['plano'] ?? ''));
+  /* A campanha de onde a venda veio, quando veio de uma. Lista fechada dos
+     dois lados, combinada com o dev do sistema em 05/12/2026: só 'luz-acesa'
+     conta, e qualquer outra coisa é venda sem campanha. Lista fechada porque
+     metadata é texto livre e a conta da Stripe é superfície compartilhada:
+     sem a peneira, o que um Payment Link de fora escrevesse aqui chegaria ao
+     aviso da equipe como campanha boa. */
+  $campanha    = (($obj['metadata']['campanha'] ?? '') === 'luz-acesa') ? 'luz-acesa' : '';
   $assinatura  = trim((string) ($obj['subscription'] ?? ''));
   /* O nome da casa chega por dois caminhos, conforme quem abriu a sessão.
      O checkout do site pergunta num campo próprio da Stripe; o Gestor, que
@@ -258,6 +265,17 @@ if ($tipo === 'checkout.session.completed') {
     $campos = ['expand[0]' => 'default_payment_method'];
     if ($restaurante !== '') { $campos['metadata[restaurante]'] = $restaurante; }
     if ($plano !== '')       { $campos['metadata[plano]']       = $plano; }
+    /* 🚨 A marca da campanha vai DE NOVO, mesmo que o painel já a tenha
+       gravado no subscription_data ao abrir o checkout. Motivo: a
+       documentação da Stripe não diz se um POST com metadata[chave] funde as
+       chaves ou substitui o objeto inteiro. Ela só diz como apagar uma chave
+       e como apagar todas. Conferido em 05/12/2026, e é omissa mesmo.
+       Reenviando, o resultado é o mesmo nas duas leituras possíveis, e a
+       marca da campanha para de depender de uma suposição minha sobre o
+       provedor. Se um dia alguém medir e provar que funde, esta linha fica:
+       ela não custa nada e o custo de estar errado é a campanha inteira sem
+       marca, descoberta em janeiro. */
+    if ($campanha !== '')    { $campos['metadata[campanha]']    = $campanha; }
 
     [$st, $cru, $falha] = stripeChama('POST', '/v1/subscriptions/' . rawurlencode($assinatura), $campos, $chave);
     if ($falha !== '' || $st !== 200) {
@@ -353,6 +371,18 @@ if ($tipo === 'checkout.session.completed') {
        errada. */
     'lookup_key'   => trim((string) ($preco['lookup_key'] ?? '')),
 
+    /* O id do preço que a pessoa pagou, pedido pelo dev do sistema em
+       05/12/2026 para a troca de preço pelo Gestor (0.634.0). Quando o
+       Fellipe muda o valor de um plano, a Stripe ganha um preço novo, a
+       lookup key muda de preço e o preço antigo é ARQUIVADO e fica SEM
+       lookup key. Quem já assina continua no preço antigo, como manda a
+       cláusula 7 dos Termos. Daí o id: é o que não muda. Com ele o sistema
+       reconhece o plano de um assinante antigo, cujo preço não tem mais
+       lookup key, e também de uma venda que por algum motivo não traga a
+       metadata. A lookup key continua indo porque é ela que manda na venda
+       nova; o id é a rede de baixo. */
+    'preco'        => trim((string) ($preco['id'] ?? '')),
+
     /* CPF ou CNPJ e endereço completo: sem os dois não sai NFS-e, e os Termos
        prometem nota a cada cobrança. Agora o checkout os coleta. */
     'doc_fiscal'   => trim((string) ($cli['tax_ids'][0]['value'] ?? '')),
@@ -395,8 +425,17 @@ if ($tipo === 'checkout.session.completed') {
     'titulo'  => $restaurante !== '' ? $restaurante : $nome,
     'sub'     => trim($plano . ' · ' . date('d/m/Y \à\s H:i'), ' ·'),
     'linhas'  => ['Nome' => $nome, 'Restaurante' => $restaurante, 'E-mail' => $email,
-                  'WhatsApp' => $telefone, 'Plano' => $plano, 'Assinatura' => $assinatura],
-    'recado'  => 'A casa já existe: a assinatura vem de quem já estava testando. Nada a criar à mão.',
+                  'WhatsApp' => $telefone, 'Plano' => $plano,
+                  'Campanha' => $campanha === 'luz-acesa' ? 'Luz Acesa' : '',
+                  'Assinatura' => $assinatura],
+    /* Quem lê este aviso é quem vai entregar. Numa venda da Luz Acesa há
+       trabalho combinado com data, e a pessoa precisa saber disso ao abrir
+       o e-mail, não ao conferir uma planilha depois. Campo vazio não vira
+       linha, então fora da campanha o aviso sai igual ao de sempre. */
+    'recado'  => 'A casa já existe: a assinatura vem de quem já estava testando. Nada a criar à mão.'
+                 . ($campanha === 'luz-acesa'
+                    ? ' Esta veio da Luz Acesa: há configuração assistida nas duas primeiras semanas e 90 dias de acompanhamento para agendar.'
+                    : ''),
     'assunto' => 'Nova assinatura · ' . ($restaurante !== '' ? $restaurante : $nome) . ' · ' . $plano,
     'email'   => $email,
     'telefone'=> $telefone,

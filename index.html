@@ -1989,8 +1989,27 @@ function destinosDeCompra(){
     por isso o lang do link nunca fica velho. */
  if(!document.documentElement.classList.contains('venda-direta')) return;
  const lang = IDIOMA==='en' ? 'en' : 'pt-BR';
+ /* A marca da campanha, combinada com o dev do sistema em 05/12: ele lê
+    ?campanha=luz-acesa na tela de pedido, guarda no pedido e carrega até o
+    checkout, inclusive para quem assina dias depois, no fim do teste.
+
+    Vai em TODO botão de plano enquanto a campanha estiver aberta, não só no
+    botão da seção dela: quem lê a faixa no topo, desce e clica no plano veio
+    da campanha do mesmo jeito, e quem dá direito ao benefício é a data do
+    Assinar, não o botão por onde a pessoa entrou.
+
+    Não vai em 'vagas_encerradas': ali a seção continua no ar para dizer que
+    acabou, e o botão dela leva ao teste sem campanha nenhuma. Não vai em
+    inglês: a campanha é só no Brasil e a seção some na versão inglesa, então
+    marcar quem nunca viu a oferta inflaria a conta do comercial e pediria
+    benefício que não foi prometido.
+
+    Com a chave de campanha.js desligada isto é string vazia e a URL fica
+    exatamente como era. */
+ const campanha = (IDIOMA!=='en' && window.LUZ_ACESA_ESTADO==='aberta')
+   ? '&campanha=luz-acesa' : '';
  document.querySelectorAll('[data-plano]').forEach(a=>{
-   a.href = SISTEMA_TESTE + '?plano=' + encodeURIComponent(a.dataset.plano) + '&lang=' + lang;
+   a.href = SISTEMA_TESTE + '?plano=' + encodeURIComponent(a.dataset.plano) + '&lang=' + lang + campanha;
    /* o pedido é a continuação da visita, não um site de terceiro: mesma aba,
       e sem o rel/target que o link do WhatsApp precisava */
    a.removeAttribute('target');
