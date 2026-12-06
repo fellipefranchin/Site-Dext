@@ -29,6 +29,7 @@ smtp.php
 stripe.php
 stripe-checkout.php
 stripe-webhook.php
+stripe-webhook-teste.php
 
 obrigado/index.html
 privacidade/index.html

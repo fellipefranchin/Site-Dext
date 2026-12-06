@@ -12,14 +12,32 @@
 
 declare(strict_types=1);
 
-/* ---- credenciais e Price IDs, num arquivo à parte ---- */
+/* ---- credenciais e Price IDs, num arquivo à parte ----
+
+   São DOIS arquivos, um por modo, porque a Stripe assina cada modo com um
+   segredo próprio: um endereço só, com um segredo só, nunca conferiria os
+   dois. Em 03 e 05/12/2026 foram doze entregas de teste recusadas com 400 no
+   stripe-webhook.php por causa disso, e a Stripe avisou que ia desativar o
+   endpoint. A recusa estava certa; errado era pedir os dois modos ao mesmo
+   segredo.
+
+   Quem escolhe é quem carrega o arquivo, definindo DEXT_STRIPE_TESTE antes.
+   Ninguém define a constante no caminho de produção, então o padrão é
+   produção e o stripe-checkout.php e o webhook de sempre continuam lendo o
+   mesmo arquivo de antes, sem uma linha de diferença.
+
+   O cache é POR MODO, e não um só. Com um cache único, um processo que lesse
+   os dois receberia o primeiro duas vezes e a segunda chamada falaria com a
+   conta errada sem dizer nada. */
 function stripeConfig(): array {
-  static $c = null;
-  if ($c === null) {
-    $arq = __DIR__ . '/stripe-config.php';
-    $c = is_file($arq) ? (array) require $arq : [];
+  static $c = [];
+  $teste = defined('DEXT_STRIPE_TESTE') && DEXT_STRIPE_TESTE === true;
+  $modo  = $teste ? 'teste' : 'producao';
+  if (!array_key_exists($modo, $c)) {
+    $arq = __DIR__ . ($teste ? '/stripe-config-teste.php' : '/stripe-config.php');
+    $c[$modo] = is_file($arq) ? (array) require $arq : [];
   }
-  return $c;
+  return $c[$modo];
 }
 
 /* ---- a chamada. Devolve [status, corpo, falha] ----

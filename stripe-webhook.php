@@ -22,6 +22,13 @@
 
 declare(strict_types=1);
 
+/* ---- teste ou produção ----
+   O arquivo é um só nos dois modos. Quem decide é a porta por onde a Stripe
+   entrou: este endereço é o de produção, e o stripe-webhook-teste.php define
+   a constante antes de carregar este arquivo. O padrão é produção, então
+   nada muda para quem já chamava aqui. */
+defined('DEXT_STRIPE_TESTE') or define('DEXT_STRIPE_TESTE', false);
+
 require __DIR__ . '/smtp.php';
 require __DIR__ . '/stripe.php';
 
@@ -129,6 +136,16 @@ $obj  = (array) ($evento['data']['object'] ?? []);
    conta não virar para produção isso vale para todo e-mail que sair daqui. */
 $ehTeste = array_key_exists('livemode', $evento) && $evento['livemode'] === false;
 $assuntoDe = static fn(string $a): string => $ehTeste ? '[TESTE] ' . $a : $a;
+
+/* A mesma resposta, num lugar que as funções lá embaixo alcancem: a trava do
+   painel precisa dela e função não vê variável de fora.
+
+   Quem manda aqui é o livemode do PRÓPRIO EVENTO, não a porta. Então evento
+   de teste que chegasse pelo endereço de produção fica barrado igual, e a
+   trava não depende de ninguém ter configurado o endpoint certo no painel da
+   Stripe. Sem o campo, trata como produção: é o que acontecia antes desta
+   linha existir, e errar para esse lado não cria casa nenhuma à toa. */
+define('EVENTO_DE_TESTE', $ehTeste);
 
 if (!in_array($tipo, [
   'checkout.session.completed', 'invoice.payment_failed', 'invoice.paid',
@@ -660,6 +677,18 @@ function chamaPainel(array $dados, string $tipo, string $id, int $criado): array
    sabendo dela. Agora o aviso humano sai sempre, e a Stripe traz o evento de
    volta até o painel aceitar. */
 function fechaComPainel(?array $painel, string $tipo, string $id, int $criado, string $resto): never {
+  /* ---- a corrente para aqui no teste ----
+     O painel que cria, suspende e fecha casas é o de produção, e não existe
+     um de teste. Sem esta trava, uma assinatura de brincadeira abriria
+     restaurante de verdade, com subdomínio e e-mail de acesso, e alguém ia
+     descobrir isso olhando a lista de clientes.
+
+     A trava mora aqui, e não no endereço de teste, porque por aqui passam os
+     DOIS caminhos de saída do arquivo. Os e-mails já saíram antes desta
+     função, com [TESTE] no assunto: quem está testando recebe o aviso
+     inteiro e confere o conteúdo. O que não acontece é a casa nascer. */
+  if (EVENTO_DE_TESTE) { encerra(200, 'teste: painel não chamado, ' . $resto); }
+
   if ($painel === null) { encerra(200, $resto); }
 
   [$st, $diz] = chamaPainel($painel, $tipo, $id, $criado);
