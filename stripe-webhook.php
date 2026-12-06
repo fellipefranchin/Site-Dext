@@ -29,6 +29,16 @@ declare(strict_types=1);
    nada muda para quem já chamava aqui. */
 defined('DEXT_STRIPE_TESTE') or define('DEXT_STRIPE_TESTE', false);
 
+/* ---- o painel recebe evento de teste? ----
+   Hoje SIM, e é de propósito: false aqui quer dizer que a chamada ao painel
+   acontece nos dois modos, como acontecia antes de 06/12. O porquê está
+   inteiro no fechaComPainel(), junto com as duas condições para virar true.
+
+   Em resumo: o painel não lê o livemode e o "Assinar" das casas pode estar
+   assinando com chave de teste. Enquanto for assim, barrar evento de teste
+   barra casa de verdade. */
+const PAINEL_RECUSA_TESTE = false;
+
 require __DIR__ . '/smtp.php';
 require __DIR__ . '/stripe.php';
 
@@ -677,17 +687,36 @@ function chamaPainel(array $dados, string $tipo, string $id, int $criado): array
    sabendo dela. Agora o aviso humano sai sempre, e a Stripe traz o evento de
    volta até o painel aceitar. */
 function fechaComPainel(?array $painel, string $tipo, string $id, int $criado, string $resto): never {
-  /* ---- a corrente para aqui no teste ----
-     O painel que cria, suspende e fecha casas é o de produção, e não existe
-     um de teste. Sem esta trava, uma assinatura de brincadeira abriria
-     restaurante de verdade, com subdomínio e e-mail de acesso, e alguém ia
-     descobrir isso olhando a lista de clientes.
+  /* ---- a trava do painel, DESLIGADA, e o motivo de ficar desligada ----
+     Ela existe pronta, mas vale false, e ligar é trocar uma palavra na
+     constante lá em cima. Mesmo arranjo do EMAIL_DE_ACESSO_SAI_DAQUI: as duas
+     pontas não viram no mesmo minuto, então o padrão é o lado que não quebra
+     ninguém.
 
-     A trava mora aqui, e não no endereço de teste, porque por aqui passam os
-     DOIS caminhos de saída do arquivo. Os e-mails já saíram antes desta
-     função, com [TESTE] no assunto: quem está testando recebe o aviso
-     inteiro e confere o conteúdo. O que não acontece é a casa nascer. */
-  if (EVENTO_DE_TESTE) { encerra(200, 'teste: painel não chamado, ' . $resto); }
+     Eu escrevi esta trava em 06/12 achando que ela impedia uma assinatura de
+     brincadeira de abrir restaurante de verdade. O dev do sistema mostrou que
+     ela faria mal, não bem, por duas razões que eu não tinha:
+
+     1. O painel do Dext NÃO lê o livemode. O DextAssinaturas trata os seis
+        eventos igual, venham do modo que vierem, e não há sandbox, flag nem
+        slug reservado para onde desviar. Não existe um painel de teste.
+
+     2. O "Assinar" das casas em teste grátis sai do próprio painel, com a
+        chave que está no config/stripe.php DELE. Se essa chave ainda for de
+        teste, todo evento desse caminho chega com livemode false, e com a
+        trava ligada nenhuma casa passaria a paga: nem as de teste, nem as
+        de verdade. Qual chave o painel tem, ninguém confirmou ainda.
+
+     E o risco que eu queria evitar é menor do que eu desenhei: desde 20/11 a
+     casa só nasce no "Aprovar e criar" do Gestor, nunca sozinha a partir de um
+     checkout, e é por isso que o aviso de venda deste arquivo já diz "a casa
+     já existe". Um evento de teste no painel suja o estado de uma casa; não
+     cria cliente nenhum.
+
+     Então, para ligar, as duas coisas juntas: o Fellipe confirma que o painel
+     do Dext está com a chave de produção, e aí esta trava passa a valer a
+     frase que ela promete. Antes disso, ligar quebra a venda direta. */
+  if (PAINEL_RECUSA_TESTE && EVENTO_DE_TESTE) { encerra(200, 'teste: painel não chamado, ' . $resto); }
 
   if ($painel === null) { encerra(200, $resto); }
 
