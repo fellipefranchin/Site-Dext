@@ -89,7 +89,8 @@ $cfg     = stripeConfig();
 $segredo = (string) ($cfg['webhook_secret'] ?? '');
 $chave   = (string) ($cfg['secret'] ?? '');
 if ($segredo === '') {
-  error_log('[dext] webhook sem webhook_secret em stripe-config.php');
+  error_log('[dext] webhook sem webhook_secret em '
+          . (DEXT_STRIPE_TESTE ? 'stripe-config-teste.php' : 'stripe-config.php'));
   encerra(500, 'não configurado');
 }
 
@@ -350,7 +351,9 @@ if ($tipo === 'checkout.session.completed') {
      de quem abrir o link, e sem esta linha a string de um estranho chegaria
      ao painel como referência boa de pedido. Limpo em vez de recusar, para
      a venda não se perder: sem ref, a venda é tratada como nascida aqui, que
-     é o que ela é, e o painel acha o pedido pelo e-mail.
+     é o que ela é, e o painel procura a assinatura pelo customer da Stripe.
+     Pelo e-mail ele não acha: isso fechou em 15/11/2026. Quando nenhuma
+     assinatura tem aquele customer, ele abre um pedido novo e avisa a equipe.
 
      O formato é o do painel, confirmado pelo dev do sistema em 20/11/2026:
      pedido_ seguido de dígitos, e ele recusa o resto do lado dele também. É
@@ -376,8 +379,10 @@ if ($tipo === 'checkout.session.completed') {
     'customer'     => trim((string) ($obj['customer'] ?? '')),
     'subscription' => $assinatura,
     /* A referência do pedido, quando a sessão nasceu na tela /teste do Gestor.
-       Com ela o painel acha o pedido direto; sem ela, acha pelo e-mail, que
-       erra se a pessoa pagar com um e-mail diferente do que digitou. */
+       Com ela o painel acha o pedido direto, mas só se o e-mail do pagamento
+       bater com o do pedido: se não bater, ele recusa a referência. Sem ela,
+       o painel vai pelo customer da Stripe, nunca pelo e-mail. Confirmado com
+       o dev do sistema em 15/11/2026. */
     'ref'          => $refPedido,
     'plano'        => $plano,
     'restaurante'  => $restaurante,
@@ -590,8 +595,12 @@ elseif ($tipo === 'customer.subscription.deleted') {
                   'E-mail' => $cli['email'] ?? '', 'WhatsApp' => $cli['telefone'] ?? '',
                   'Plano' => $plano, 'Motivo' => $motivo, 'Comentário' => $comentario,
                   'Assinatura' => $assinatura],
-    'recado'  => 'O painel já fechou o acesso. Começaram a contar 30 dias para o cliente '
-               . 'pedir a exportação dos dados e 90 para a exclusão.',
+    /* Sem os prazos escritos aqui de propósito: eles mudam com o cancelamento
+       feito pelo próprio dono (0.651 e 0.652 do painel, ainda não no ar) e com
+       a revisão dos Termos que está com o Jurídico. Texto que repete número
+       vira mentira no dia da subida, e este e-mail é o que a equipe lê. */
+    'recado'  => 'O painel já fechou o acesso. Os prazos de exportação e de '
+               . 'exclusão dos dados são os dos Termos de Uso em vigor.',
     'assunto' => 'Cancelamento · ' . ($restaurante !== '' ? $restaurante : ($cli['nome'] ?? 'cliente')),
     'email'   => $cli['email'] ?? '',
     'telefone'=> $cli['telefone'] ?? '',
