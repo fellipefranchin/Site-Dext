@@ -104,6 +104,14 @@ header.menu-aberto,header.scrolled.menu-aberto{backdrop-filter:none;-webkit-back
 .nav-cta{padding:10px 22px;border:1.5px solid var(--vermelho);border-radius:3px;color:#fff!important;font-size:12.5px!important;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
 .nav-cta::after{display:none!important}
 .nav-cta:hover{background:var(--vermelho)}
+/* O "Entrar" não é item de menu: é a porta de quem já é cliente. Por isso
+   sai da fileira de links, atrás de um traço, e ganha corpo de botão. O
+   contorno é cinza de propósito: o vermelho é do "30 dias grátis", que é
+   a ação que o site quer. Dois vermelhos lado a lado não destacam nada. */
+.nav-entrar{margin-left:10px;padding:10px 20px;border:1.5px solid #2e2e2e;border-radius:3px;color:#fff!important;font-size:12.5px!important;letter-spacing:.08em;text-transform:uppercase;font-weight:600}
+.nav-entrar::after{display:none!important}
+.nav-entrar:hover{border-color:var(--cinza-mid);background:rgba(255,255,255,.05)}
+.nav-entrar::before{content:'';position:absolute;left:-21px;top:50%;transform:translateY(-50%);width:1px;height:18px;background:#2e2e2e}
 .nav-right{display:flex;align-items:center;gap:18px}
 .lang{display:inline-flex;border:1px solid #2e2e2e;border-radius:3px;overflow:hidden;flex-shrink:0;position:relative;z-index:110}
 .lang-b{background:none;border:0;cursor:pointer;font-family:'Montserrat',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.08em;color:var(--cinza-mid);padding:8px 11px;line-height:1;transition:.25s}
@@ -547,6 +555,8 @@ footer{background:#0c0c0c;border-top:1px solid var(--borda);padding:56px 0 34px}
  .navlinks{position:fixed;inset:0;background:rgba(17,17,17,.98);flex-direction:column;justify-content:center;gap:34px;transform:translateX(100%);transition:.4s}
  .navlinks.open{transform:none}
  .navlinks a{font-size:18px}
+ .nav-entrar{margin-left:0;margin-top:10px;padding:13px 32px;font-size:14px!important}
+ .nav-entrar::before{left:50%;top:-22px;transform:translateX(-50%);width:120px;height:1px}
  .burger{display:flex}
 }
 @media(max-width:640px){
@@ -708,7 +718,7 @@ const SISTEMA_TESTE = 'https://app.dextdigital.com.br/teste';
    <a data-go="servicos">Serviços</a>
    <a data-go="sobre">Sobre</a>
    <a data-go="contato">Contato</a>
-   <a href="https://app.dextdigital.com.br/login">Entrar</a>
+   <a class="nav-entrar" href="https://app.dextdigital.com.br/login">Entrar</a>
    <a class="nav-cta" data-scroll="oferta">30 dias grátis</a>
   </nav>
   <div class="nav-right">
