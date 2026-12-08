@@ -209,9 +209,10 @@ html.js .imprimir:hover{border-color:var(--cinza-dark);color:#fff}
  <h2 class="cl" id="c6"><span class="n">6.</span>Sem fidelidade e cancelamento</h2>
  <ul>
   <li>Não há fidelidade nem multa de cancelamento.</li>
-  <li>O Cliente cancela quando quiser, sozinho, pelo link de gestão da assinatura enviado por e-mail.</li>
-  <li>O cancelamento vale no fim do mês já pago. Até lá, o acesso continua normal.</li>
-  <li>Não há devolução proporcional de período já pago. Durante o período de teste, nada é cobrado.</li>
+  <li>O Cliente cancela quando quiser, sozinho, pelo link de gestão da conta enviado por e-mail.</li>
+  <li>Quem já pagou usa o serviço até o fim do mês já pago: a assinatura deixa de renovar e, até essa data, o acesso continua normal. Não há devolução proporcional do período já pago.</li>
+  <li>Durante o período de teste nada é cobrado, e o cancelamento no teste fecha o acesso na hora.</li>
+  <li>No cancelamento, o Cliente escolhe o que acontece com os dados: suspender a conta, encerrar guardando os dados, ou apagar tudo. Os prazos de cada escolha estão na cláusula <a href="#c8a">8-A</a>.</li>
  </ul>
 
  <h2 class="cl" id="c6a"><span class="n">6-A.</span>Desistência em 7 dias</h2>
@@ -234,8 +235,17 @@ html.js .imprimir:hover{border-color:var(--cinza-dark);color:#fff}
  <h2 class="cl" id="c8a"><span class="n">8-A.</span>Saída e portabilidade dos dados</h2>
  <ul>
   <li>O Cliente pode, a qualquer momento, exportar os dados que registrou no sistema, em formato aberto e de uso comum (CSV, que abre no Excel): cadastro de clientes, reservas, equipe, registros de ponto e escalas, produtos, fichas técnicas, fornecedores, compras, estoque, lançamentos financeiros e relatórios.</li>
-  <li>Depois do cancelamento, o Cliente tem 30 dias para pedir a exportação. A Dext ajuda na transferência para outro fornecedor, se o Cliente pedir, sem cobrança pela saída.</li>
-  <li>Passado esse prazo, os dados são apagados em até 90 dias, exceto o que a lei obriga a guardar. Se o Cliente pedir, a Dext confirma a exclusão por escrito.</li>
+  <li>No cancelamento, o Cliente escolhe um de três caminhos, e pode pedir a exportação enquanto os dados existirem:
+   <ul>
+    <li><strong>Suspender a conta</strong>: a cobrança e o acesso param, a conta e os dados ficam guardados por 12 meses. Passado esse prazo, a conta passa a encerrada e os dados ficam guardados por mais 12 meses.</li>
+    <li><strong>Encerrar guardando os dados</strong>: a conta fecha e os dados ficam guardados por 12 meses. Nesse prazo, o mesmo e-mail restaura a conta inteira.</li>
+    <li><strong>Apagar tudo</strong>: depois de uma confirmação por e-mail, a conta sai do ar e fica 7 dias em quarentena, prazo em que o Cliente ainda pode desistir. Terminada a quarentena, a base de dados, os arquivos e as cópias de segurança são apagados em definitivo.</li>
+   </ul>
+  </li>
+  <li>Antes de apagar os dados guardados, a Dext avisa o Cliente por e-mail com 30 dias de antecedência. Nada é apagado sem que esse aviso tenha saído.</li>
+  <li>Voltando a assinar dentro do prazo, o Cliente recupera a conta e os dados como estavam.</li>
+  <li>Depois da exclusão, a Dext guarda apenas o que a lei obriga, como as faturas e os registros de pagamento da assinatura. Se o Cliente pedir, a Dext confirma a exclusão por escrito.</li>
+  <li>A Dext ajuda na transferência para outro fornecedor, se o Cliente pedir, sem cobrança pela saída.</li>
  </ul>
 
  <h2 class="cl" id="c9"><span class="n">9.</span>Uso adequado</h2>
@@ -325,7 +335,7 @@ html.js .imprimir:hover{border-color:var(--cinza-dark);color:#fff}
    <li>Usar outros fornecedores (suboperadores) só se estiverem listados abaixo, avisar o Cliente com 30 dias de antecedência antes de incluir um novo, e exigir deles as mesmas obrigações. O Cliente pode se opor e, se a oposição não for resolvida, cancelar sem custo.</li>
    <li>Ajudar o Cliente a responder pedidos dos titulares (acesso, correção, exclusão, portabilidade).</li>
    <li>Avisar o Cliente <strong>em até 48 horas</strong> depois de tomar conhecimento de um incidente de segurança que atinja esses dados, com as informações disponíveis, para que o Cliente cumpra os prazos legais (ANPD: 3 dias úteis; RGPD: 72 horas).</li>
-   <li>Ao fim do contrato, devolver os dados (exportação em CSV em até 30 dias) e apagá-los em até 90 dias, salvo guarda exigida por lei.</li>
+   <li>Ao fim do contrato, devolver os dados (exportação em CSV, que o Cliente pode pedir enquanto eles existirem) e apagá-los nos prazos da cláusula <a href="#c8a">8-A</a>, salvo guarda exigida por lei.</li>
    <li>Disponibilizar ao Cliente as informações necessárias para demonstrar o cumprimento deste Anexo e permitir auditorias ou inspeções feitas pelo Cliente, ou por auditor indicado por ele, com aviso prévio razoável, em horário comercial e com dever de sigilo.</li>
   </ol>
 
@@ -339,10 +349,16 @@ html.js .imprimir:hover{border-color:var(--cinza-dark);color:#fff}
       <td data-rot="Para quê">hospedagem do sistema e envio dos e-mails das campanhas</td>
       <td data-rot="Onde">Brasil</td>
      </tr>
+     <tr>
+      <td data-rot="Fornecedor">Anthropic</td>
+      <td data-rot="Para quê">leitura por inteligência artificial dos documentos que o Cliente envia (notas fiscais, talões, holerites, fechamentos de caixa e fotos de evidência), quando o recurso está ativado na instalação do Cliente</td>
+      <td data-rot="Onde">Estados Unidos</td>
+     </tr>
     </tbody>
    </table>
   </div>
   <p>(A Stripe e o Google tratam dados da própria assinatura e do site da Dext, não os dados que o Cliente registra no sistema. Estão na <a href="../privacidade">Política de Privacidade</a>.)</p>
+  <p>O conteúdo enviado à Anthropic não é usado para treinar modelos e fica guardado apenas o tempo necessário para processar o pedido. A leitura por inteligência artificial só funciona nas instalações em que o recurso está ativado.</p>
   <p>Transferências para fora do Brasil e da União Europeia seguem as cláusulas-padrão contratuais da ANPD e da Comissão Europeia, ou outro mecanismo previsto em lei.</p>
 
   <h2 class="cl" id="a5"><span class="n">5.</span>Responsabilidade do Cliente</h2>
