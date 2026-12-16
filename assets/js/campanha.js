@@ -7,13 +7,19 @@
 
    OS TRÊS ESTADOS
 
-   'off'               nada aparece. É o estado de hoje, antes de 10/12.
+   'off'               nada aparece. Foi o estado até 16/12/2026.
    'aberta'            a seção e a faixa aparecem, com o texto da campanha.
+                       Ligada em 16/12/2026, a pedido do Fellipe.
    'vagas_encerradas'  a seção vira o aviso de vagas preenchidas e a faixa some.
 
-   PARA VIRAR: troque o valor da linha LUZ_ACESA abaixo e suba o site. Mais
-   nada. O jurídico exigiu que 'vagas_encerradas' apareça assim que a meta
-   fechar, então esta linha é do Fellipe, não do dev.
+   PARA VIRAR: troque o valor da linha LUZ_ACESA abaixo E o número depois de
+   campanha.js?v= nas duas páginas que carregam este arquivo (index.html e
+   obrigado/index.html), e suba o site. O servidor manda o navegador guardar
+   este arquivo por 7 dias: sem número novo, quem já visitou continua vendo o
+   estado antigo por até uma semana.
+
+   O jurídico exigiu que 'vagas_encerradas' apareça assim que a meta fechar,
+   então esta linha é do Fellipe, não do dev.
 
    O FIM É AUTOMÁTICO. Em 16/01/2027, às 00h00 de Brasília, a campanha some
    sozinha, seja qual for o valor abaixo. A conta é feita em UTC de propósito:
@@ -29,7 +35,7 @@
    de 09/12, antes de ela ficar pública. Quem souber do endereço também vê,
    então não é segredo, é espelho. */
 
-window.LUZ_ACESA = 'off';
+window.LUZ_ACESA = 'aberta';
 
 /* 16/01/2027, 00h00 em Brasília (UTC-3), em milissegundos desde a época. */
 window.LUZ_ACESA_FIM = Date.UTC(2027, 0, 16, 3, 0, 0);
