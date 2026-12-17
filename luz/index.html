@@ -352,7 +352,8 @@ input[type=range]:focus-visible{outline:2px solid var(--vermelho);outline-offset
 .quad.cao{border-color:#f0d3d9}
 .eixos{display:flex;justify-content:space-between;font-size:10.5px;color:#999;margin:4px 2px 0}
 @media(min-width:420px){.g4{grid-template-columns:60px 1fr 1fr 1fr}}
-@media(max-width:400px){#p-prato .canais th:nth-child(2){font-size:0}#p-prato .canais th:nth-child(2)::after{content:"Custo";font-size:9.5px}}
+/* só na tabela por canal ("Custo/porção" vira "Custo"); a de ingredientes (.rolar) rola e mantém «Fornecedor» */
+@media(max-width:400px){#p-prato .canais:not(.rolar) th:nth-child(2){font-size:0}#p-prato .canais:not(.rolar) th:nth-child(2)::after{content:"Custo";font-size:9.5px}}
 
 /* o que o Dext junta */
 .tres{display:grid;gap:14px;margin-top:30px}
