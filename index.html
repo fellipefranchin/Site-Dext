@@ -38,6 +38,30 @@
   }
 }
 </script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Dext Sistema de Gestão",
+  "url": "https://dextdigital.com.br/",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Web",
+  "inLanguage": "pt-BR",
+  "description": "Sistema de gestão para restaurantes: escala, estoque, caixa e custo do prato num lugar só.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "Dext",
+    "url": "https://dextdigital.com.br"
+  },
+  "offers": {
+    "@type": "Offer",
+    "name": "Sistema completo, por mês",
+    "price": "690.00",
+    "priceCurrency": "BRL",
+    "url": "https://dextdigital.com.br/"
+  }
+}
+</script>
 <meta name="robots" content="index,follow">
 <meta name="theme-color" content="#111111">
 <link rel="canonical" href="https://dextdigital.com.br/">
@@ -653,6 +677,15 @@ html.luz-aberta .luz-aberta-so{display:block}
 html.luz-vagas .luz-vagas-so{display:block}
 /* a campanha é só no Brasil: na versão em inglês nada disto existe */
 html.en .luz-sec,html.en .faixa-luz{display:none!important}
+/* ===== ESCALA 5x2 · gancho da página inicial. A regra é do Brasil, então o
+   bloco só existe em português (exceção aprovada pelo Fellipe em 22/12/2026).
+   A classe so-pt também o tira do tradutor, lá embaixo. ===== */
+html.en .so-pt{display:none!important}
+.gancho{padding:84px 0;background:var(--preto-2);border-top:1px solid var(--borda)}
+.gancho-in{display:grid;grid-template-columns:1.15fr 1fr;gap:28px 72px;align-items:center}
+.gancho .sec-title{margin:18px 0 0}
+.gancho p{color:var(--cinza);font-weight:300;font-size:17px;margin-bottom:30px}
+@media(max-width:900px){.gancho{padding:64px 0}.gancho-in{grid-template-columns:1fr}}
 .faixa-luz{background:var(--vermelho);color:#fff;font-size:12.5px;font-weight:400;line-height:1.35;text-align:center;padding:7px 16px}
 .faixa-luz a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .luz-sec{padding:72px 0 0}
@@ -751,6 +784,20 @@ const SISTEMA_TESTE = 'https://app.dextdigital.com.br/teste';
   </div>
  </div>
  <div class="scroll-cue">role</div>
+</section>
+
+<!-- ================= ESCALA 5x2 (só em português) ================= -->
+<section class="gancho so-pt" id="escala-5x2">
+ <div class="wrap gancho-in">
+  <div class="rv">
+   <div class="eyebrow">Nova escala 5x2</div>
+   <h2 class="sec-title">Dois dias de folga por pessoa. E quem cobre o sábado?</h2>
+  </div>
+  <div class="rv d1">
+   <p>A regra mudou em 16 de dezembro e a casa continua abrindo. No Dext, você monta a semana, vê o custo de cada dia e recebe um aviso quando alguém passa de cinco dias de trabalho.</p>
+   <a class="btn btn-red" href="escala-5x2/">Ver como montar a semana</a>
+  </div>
+ </div>
 </section>
 
 <!-- ================= A ROTINA ================= -->
@@ -1728,7 +1775,7 @@ function nosDeTexto(){
    /* o aviso de cookies escreve o próprio texto no idioma certo: se o
       tradutor passasse por ele, acusaria falta de tradução do que já
       está traduzido e esconderia uma falta de verdade */
-   if(p.closest && (p.closest('.lang')||p.closest('#dext-cookies')||p.closest('.luz-bloco'))) return NodeFilter.FILTER_REJECT;
+   if(p.closest && (p.closest('.lang')||p.closest('#dext-cookies')||p.closest('.luz-bloco')||p.closest('.so-pt'))) return NodeFilter.FILTER_REJECT;
    return n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
  }});
  const r=[]; let n; while((n=w.nextNode())) r.push(n); return r;

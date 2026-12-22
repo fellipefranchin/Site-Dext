@@ -33,6 +33,7 @@ stripe-webhook-teste.php
 
 obrigado/index.html
 luz/index.html
+escala-5x2/index.html
 privacidade/index.html
 termos/index.html
 
