@@ -29,8 +29,8 @@ const JANELA  = 3600;   // ...por hora
    é isto que cobra: quem cobra é o Price ID lá na Stripe. Os dois precisam
    andar juntos, e é por isso que os valores também estão no site. */
 const VALORES = [
-  'completo' => 690, 'clientes' => 159, 'pessoas' => 189,
-  'financeiro' => 369, 'operacional' => 349,
+  'completo' => 479, 'clientes' => 129, 'pessoas' => 159,
+  'financeiro' => 199, 'operacional' => 199,
 ];
 
 /* O aceite obrigatório depende de a Stripe ter o endereço dos termos nos

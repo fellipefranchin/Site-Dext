@@ -72,7 +72,7 @@ class Leitor(HTMLParser):
     Se a lista aqui e a do nosDeTexto() se separarem, esta conferência passa
     a medir um site que não existe."""
 
-    PULA = ('lang', 'luz-bloco')
+    PULA = ('lang', 'luz-bloco', 'so-pt', 'so-en')
 
     def __init__(self):
         super().__init__(convert_charrefs=True)

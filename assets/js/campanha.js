@@ -7,14 +7,15 @@
 
    OS TRÊS ESTADOS
 
-   'off'               nada aparece. Foi o estado até 16/12/2026.
+   'off'               nada aparece. Foi o estado até 16/12/2026, e volta a ser
+                       com o preço novo (aprovado pelo Fellipe em 26/12/2026).
    'aberta'            a seção e a faixa aparecem, com o texto da campanha.
                        Ligada em 16/12/2026, a pedido do Fellipe.
    'vagas_encerradas'  a seção vira o aviso de vagas preenchidas e a faixa some.
 
    PARA VIRAR: troque o valor da linha LUZ_ACESA abaixo E o número depois de
-   campanha.js?v= nas duas páginas que carregam este arquivo (index.html e
-   obrigado/index.html), e suba o site. O servidor manda o navegador guardar
+   campanha.js?v= nas quatro páginas que carregam este arquivo (index.html,
+   luz/, obrigado/ e escala-5x2/), e suba o site. O servidor manda o navegador guardar
    este arquivo por 7 dias: sem número novo, quem já visitou continua vendo o
    estado antigo por até uma semana.
 
@@ -35,7 +36,7 @@
    de 09/12, antes de ela ficar pública. Quem souber do endereço também vê,
    então não é segredo, é espelho. */
 
-window.LUZ_ACESA = 'aberta';
+window.LUZ_ACESA = 'off';
 
 /* 16/01/2027, 00h00 em Brasília (UTC-3), em milissegundos desde a época. */
 window.LUZ_ACESA_FIM = Date.UTC(2027, 0, 16, 3, 0, 0);

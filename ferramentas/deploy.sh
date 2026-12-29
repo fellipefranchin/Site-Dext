@@ -54,6 +54,18 @@ while IFS= read -r a; do
 done < "$TMP"
 [[ $FALTA -eq 0 ]] || { echo "ABORTADO: lista desatualizada." >&2; exit 1; }
 
+# ---- trava 5: nenhuma data por preencher (29/12/2026) ----
+# Termos e Privacidade novos esperam o dia da publicação com {DATA ...} no
+# lugar das datas. Quem preenche é ferramentas/datas.py. No ensaio só avisa.
+MARCA="$(cd "$RAIZ" && tr '\n' '\0' < "$TMP" | xargs -0 grep -lF '{DATA ' || true)"
+if [[ -n "$MARCA" ]]; then
+  echo "datas por preencher em:" $MARCA >&2
+  if [[ $SUBIR -eq 1 ]]; then
+    echo "ABORTADO: rode ferramentas/datas.py antes de subir." >&2
+    exit 1
+  fi
+fi
+
 SSH_CMD="ssh -i $CHAVE -p $PORTA -o BatchMode=yes -o ConnectTimeout=20"
 
 # ---- trava 4: o destino é mesmo o site, e não uma pasta vazia por engano ----
